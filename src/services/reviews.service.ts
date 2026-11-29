@@ -18,11 +18,27 @@ export interface ReviewView {
   submittedAt: string;
 }
 
+export type ProductReviewView = Pick<
+  ReviewView,
+  'id' | 'productId' | 'productName' | 'rating' | 'comment' | 'submittedAt'
+>;
+
 function toView(review: Review): ReviewView {
   return {
     id: review.id,
     orderId: review.orderId,
     orderItemId: review.orderItemId,
+    productId: review.productId,
+    productName: review.productName,
+    rating: review.rating,
+    comment: review.comment,
+    submittedAt: review.createdAt.toISOString(),
+  };
+}
+
+function toProductView(review: Review): ProductReviewView {
+  return {
+    id: review.id,
     productId: review.productId,
     productName: review.productName,
     rating: review.rating,
@@ -163,4 +179,29 @@ export async function listReviews(
   ]);
 
   return paginate(rows.map(toView), countRows[0]?.total ?? 0, query);
+}
+
+export async function listProductReviews(
+  productId: number,
+  query: PaginationQuery,
+): Promise<{ data: ProductReviewView[]; meta: PaginationMeta }> {
+  const where = eq(reviews.productId, productId);
+
+  const [rows, countRows] = await Promise.all([
+    db
+      .select()
+      .from(reviews)
+      .where(where)
+      .orderBy(desc(reviews.createdAt), desc(reviews.id))
+      .limit(query.perPage)
+      .offset(paginationOffset(query)),
+    db
+      .select({ total: sql<number>`count(*)`.mapWith(Number) })
+      .from(reviews)
+      .where(where),
+  ]);
+
+  const data = rows.map(toProductView);
+
+  return paginate(data, countRows[0]?.total ?? 0, query);
 }

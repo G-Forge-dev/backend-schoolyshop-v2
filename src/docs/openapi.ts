@@ -638,6 +638,24 @@ export const openapiDocument = {
         },
       },
     },
+    '/products/{id}/reviews': {
+      get: {
+        tags: ['Reviews'],
+        summary: 'Ulasan publik satu produk',
+        ...publicSecurity,
+        parameters: [idParam, pageParam, perPageParam],
+        responses: {
+          '200': ok('Ulasan produk', {
+            type: 'object',
+            properties: {
+              data: { type: 'array', items: ref('Review') },
+              meta: ref('PaginationMeta'),
+            },
+          }),
+          '422': validation,
+        },
+      },
+    },
     '/payments': {
       post: {
         tags: ['Payments'],
