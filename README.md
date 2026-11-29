@@ -694,6 +694,7 @@ Ulasan hanya untuk pesanan milik user berstatus `Selesai`. Satu produk per pesan
 | --- | --- | --- |
 | `POST` | `/orders/:id/reviews` | Kirim satu/lebih ulasan; 201 `{ "data": [...] }` |
 | `GET` | `/reviews` | Riwayat ulasan user dengan pagination |
+| `GET` | `/products/:id/reviews` | Ulasan publik satu produk (tanpa login), terbaru dulu, pagination |
 
 Body menerima `{ "reviews": [...] }` (juga array langsung atau `{ "items": [...] }`):
 
