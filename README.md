@@ -386,6 +386,16 @@ npm run db:seed
 
 Seed bersifat idempotent: jika email sudah ada, data akun diperbarui.
 
+### Akun demo riwayat lengkap
+
+```bash
+npm run db:seed:demo
+```
+
+Membuat akun `demo@schoolyshop.test` (password `Schoolyshop123!`) dengan riwayat pesanan untuk status `Menunggu Verifikasi`, `Diproses`, `Dikirim`, `Dalam Pengembalian`, dan `Selesai`, lengkap dengan pembayaran, pengiriman, pengajuan retur, serta ulasan produk pada pesanan `Selesai`.
+
+Script bersifat idempotent: jika data demo sudah ada, tidak ada duplikasi. Password tidak diubah bila akun sudah terlanjur dibuat.
+
 ## Profil Pengguna
 
 Semua endpoint di bawah ini butuh sesi login (`requireAuth`). `GET /users/me` dan `GET /auth/me` mengembalikan bentuk yang sama:
@@ -973,6 +983,7 @@ Catatan:
 | `npm run db:migrate` | Menjalankan migrasi (memakai `DATABASE_URL_DIRECT` bila ada) |
 | `npm run db:push` | Sinkronisasi schema langsung ke database |
 | `npm run db:seed` | Mengisi akun dan katalog development |
+| `npm run db:seed:demo` | Membuat akun demo dengan riwayat pesanan semua status dan ulasan |
 | `npm run db:studio` | Membuka Drizzle Studio |
 
 ## Catatan
