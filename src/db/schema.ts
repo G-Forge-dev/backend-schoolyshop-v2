@@ -433,6 +433,7 @@ export const reviews = pgTable(
   (table) => [
     index('reviews_user_id_idx').on(table.userId),
     index('reviews_order_id_idx').on(table.orderId),
+    index('reviews_product_id_idx').on(table.productId),
     uniqueIndex('reviews_order_product_unique').on(table.orderId, table.productId),
   ],
 );
