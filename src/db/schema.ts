@@ -178,6 +178,25 @@ export const cartItems = pgTable(
 
 export type CartItem = typeof cartItems.$inferSelect;
 
+export const wishlistItems = pgTable(
+  'wishlist_items',
+  {
+    id: serial('id').primaryKey(),
+    userId: integer('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    productId: integer('product_id')
+      .notNull()
+      .references(() => products.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex('wishlist_items_user_product_unique').on(table.userId, table.productId),
+  ],
+);
+
+export type WishlistItem = typeof wishlistItems.$inferSelect;
+
 export const addresses = pgTable(
   'addresses',
   {

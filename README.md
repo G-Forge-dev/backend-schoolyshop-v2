@@ -564,6 +564,39 @@ Harga tidak disimpan di keranjang: `unitPrice` dihitung dari harga produk saat r
 }
 ```
 
+## Wishlist
+
+Wishlist disimpan per user dan semua endpoint butuh login (`requireAuth`). Satu produk hanya bisa muncul sekali per user; menambahkan produk yang sudah ada mengembalikan item yang sama tanpa membuat duplikat. Hanya produk berstatus `Aktif` yang bisa ditambahkan dan ditampilkan.
+
+| Method | Endpoint | Keterangan |
+| --- | --- | --- |
+| `GET` | `/wishlist` | Daftar wishlist dengan pagination, terbaru dulu; hanya produk aktif |
+| `POST` | `/wishlist` | Body `{ productId }`; 201 saat ditambahkan, 200 bila sudah ada |
+| `DELETE` | `/wishlist/:productId` | Hapus produk dari wishlist; 204 |
+
+Alias bergaya keranjang juga tersedia: `POST /wishlist/items` dan `DELETE /wishlist/items/:productId`.
+
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "productId": 1,
+      "addedAt": "2026-01-01T00:00:00.000Z",
+      "product": {
+        "id": 1,
+        "slug": "seragam-batik-sekolah-resmi",
+        "name": "Seragam Batik Sekolah Resmi",
+        "price": 120000,
+        "image": null,
+        "seller": { "id": 1, "label": "Bu Siti (Guru)", "role": "Guru" }
+      }
+    }
+  ],
+  "meta": { "page": 1, "perPage": 10, "total": 1, "totalPages": 1 }
+}
+```
+
 ## Checkout, Pesanan & Invoice
 
 Alur lokal tanpa payment gateway/ongkir nyata: keranjang + alamat + tarif statis menjadi pesanan dengan snapshot data. Semua endpoint butuh login kecuali `GET /shipping/rates`.

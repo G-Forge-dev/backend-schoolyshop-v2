@@ -109,6 +109,7 @@ export const openapiDocument = {
     { name: 'Products' },
     { name: 'Categories' },
     { name: 'Cart' },
+    { name: 'Wishlist' },
     { name: 'Shipping' },
     { name: 'Checkout' },
     { name: 'Orders' },
@@ -472,6 +473,93 @@ export const openapiDocument = {
         summary: 'Hapus item dari keranjang',
         parameters: [productIdParam],
         responses: { '204': { description: 'Item dihapus' }, '401': unauthorized },
+      },
+    },
+    '/wishlist': {
+      get: {
+        tags: ['Wishlist'],
+        summary: 'Daftar wishlist user',
+        parameters: [pageParam, perPageParam],
+        responses: {
+          '200': ok(
+            'Daftar wishlist, terbaru dulu',
+            {
+              type: 'object',
+              properties: {
+                data: { type: 'array', items: ref('WishlistItem') },
+                meta: ref('PaginationMeta'),
+              },
+            },
+            {
+              data: [],
+              meta: { page: 1, perPage: 10, total: 0, totalPages: 0 },
+            },
+          ),
+          '401': unauthorized,
+          '422': validation,
+        },
+      },
+      post: {
+        tags: ['Wishlist'],
+        summary: 'Tambah produk ke wishlist',
+        requestBody: body('WishlistAddRequest', { productId: 1 }),
+        responses: {
+          '200': ok('Produk sudah ada di wishlist', {
+            type: 'object',
+            properties: { data: ref('WishlistItem') },
+          }),
+          '201': ok('Produk ditambahkan ke wishlist', {
+            type: 'object',
+            properties: { data: ref('WishlistItem') },
+          }),
+          '401': unauthorized,
+          '404': notFound,
+          '422': validation,
+        },
+      },
+    },
+    '/wishlist/items': {
+      post: {
+        tags: ['Wishlist'],
+        summary: 'Tambah produk ke wishlist (alias)',
+        requestBody: body('WishlistAddRequest', { productId: 1 }),
+        responses: {
+          '200': ok('Produk sudah ada di wishlist', {
+            type: 'object',
+            properties: { data: ref('WishlistItem') },
+          }),
+          '201': ok('Produk ditambahkan ke wishlist', {
+            type: 'object',
+            properties: { data: ref('WishlistItem') },
+          }),
+          '401': unauthorized,
+          '404': notFound,
+          '422': validation,
+        },
+      },
+    },
+    '/wishlist/{productId}': {
+      delete: {
+        tags: ['Wishlist'],
+        summary: 'Hapus produk dari wishlist',
+        parameters: [productIdParam],
+        responses: {
+          '204': { description: 'Produk dihapus dari wishlist' },
+          '401': unauthorized,
+          '404': notFound,
+        },
+      },
+    },
+    '/wishlist/items/{productId}': {
+      delete: {
+        tags: ['Wishlist'],
+        summary: 'Hapus produk dari wishlist (alias)',
+        parameters: [productIdParam],
+        responses: {
+          '204': { description: 'Produk dihapus dari wishlist' },
+          '401': unauthorized,
+          '404': notFound,
+        },
       },
     },
     '/shipping/rates': {
@@ -1568,6 +1656,30 @@ export const openapiDocument = {
         type: 'object',
         required: ['qty'],
         properties: { qty: { type: 'integer', minimum: 1 } },
+      },
+      WishlistAddRequest: {
+        type: 'object',
+        required: ['productId'],
+        properties: { productId: { type: 'integer' } },
+      },
+      WishlistItem: {
+        type: 'object',
+        properties: {
+          id: { type: 'integer' },
+          productId: { type: 'integer' },
+          addedAt: { type: 'string', format: 'date-time' },
+          product: {
+            type: 'object',
+            properties: {
+              id: { type: 'integer' },
+              slug: { type: 'string' },
+              name: { type: 'string' },
+              price: { type: 'integer' },
+              image: { type: 'string', nullable: true },
+              seller: ref('Seller'),
+            },
+          },
+        },
       },
       ShippingRate: {
         type: 'object',

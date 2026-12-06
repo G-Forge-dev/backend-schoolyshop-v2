@@ -22,6 +22,7 @@ import { shipmentsRouter } from './shipments.routes.js';
 import { shippingRouter } from './shipping.routes.js';
 import { usersRouter } from './users.routes.js';
 import { webhooksRouter } from './webhooks.routes.js';
+import { wishlistRouter } from './wishlist.routes.js';
 
 export const routes = Router();
 
@@ -31,6 +32,7 @@ routes.use('/users', usersRouter);
 routes.use('/products', productsRouter);
 routes.use('/categories', categoriesRouter);
 routes.use('/cart', cartRouter);
+routes.use('/wishlist', wishlistRouter);
 routes.use('/shipping', shippingRouter);
 routes.use('/checkouts', checkoutsRouter);
 routes.use('/orders', ordersRouter);
